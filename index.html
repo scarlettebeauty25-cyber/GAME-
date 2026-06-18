@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Date 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container */
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    color: #d81b60;
+}
+
+/* Inputs */
+input, select {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Oval Buttons */
+button {
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+button:hover {
+    background: #ad1457;
+    transform: scale(1.05);
+}
+
+/* Hidden sections */
+.step {
+    display: none;
+}
+
+.active {
+    display: block;
+    animation: slide 0.6s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slide {
+    from {transform: translateX(50px); opacity:0;}
+    to {transform: translateX(0); opacity:1;}
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Footer */
+.footer {
+    margin-top: 10px;
+    font-size: 12px;
+    color: gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Step 1 -->
+    <div class="step active" id="step1">
+        <h2>Enter Your Name 💙</h2>
+        <input type="text" id="name" placeholder="Your Name">
+        <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" id="step2">
+        <h2>Pick a Date 📅</h2>
+        <input type="date">
+        <button onclick="nextStep(3)">Next</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" id="step3">
+        <h2>Choose Day 😎</h2>
+        <select>
+            <option>Friday Night 🔥</option>
+            <option>Saturday Fun 🎉</option>
+            <option>Sunday Chill 😌</option>
+        </select>
+        <button onclick="nextStep(4)">Next</button>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" id="step4">
+        <h2>Select Vibe 🎧</h2>
+        <select>
+            <option>Chill & Relax 💭</option>
+            <option>Adventure Mode 🚀</option>
+            <option>Romantic Night 🌙</option>
+        </select>
+        <button onclick="nextStep(5)">Next</button>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step" id="step5">
+        <h2>Pick the Place 📍</h2>
+        <select>
+            <option>Gaming Zone 🎮</option>
+            <option>Movie Night 🎬</option>
+            <option>Food Date 🍔</option>
+        </select>
+        <button onclick="nextStep(6)">Next</button>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="step" id="step6">
+        <h2>Choose a Gift 🎁</h2>
+        <select>
+            <option>Watch ⌚</option>
+            <option>Perfume 🧴</option>
+            <option>Hoodie 🧥</option>
+        </select>
+        <button onclick="showProposal()">Finish 💖</button>
+    </div>
+
+    <!-- Proposal -->
+    <div class="step" id="proposal">
+        <h2 id="proposalText"></h2>
+        <button onclick="celebrate()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+    </div>
+
+    <!-- Final -->
+    <div class="step" id="final">
+        <h2 id="finalText"></h2>
+    </div>
+
+    <div class="footer">Made by APKI IQRA 💌</div>
+
+</div>
+
+<script>
+function nextStep(step) {
+    let steps = document.querySelectorAll(".step");
+    steps.forEach(s => s.classList.remove("active"));
+    document.getElementById("step" + step).classList.add("active");
+}
+
+function showProposal() {
+    let name = document.getElementById("name").value || "My Love";
+
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+    document.getElementById("proposal").classList.add("active");
+
+    document.getElementById("proposalText").innerHTML =
+        name + " 💙<br>Will you go on a date with me? 😍";
+}
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    let x = Math.random() * 200 - 100;
+    let y = Math.random() * 200 - 100;
+
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function celebrate() {
+    let name = document.getElementById("name").value || "My Love";
+
+    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+    document.getElementById("final").classList.add("active");
+
+    document.getElementById("finalText").innerHTML =
+        "Yay " + name + "! 💖<br>It's a date! 🎉";
+
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+        confetti.style.backgroundColor =
+            ["#d81b60", "#ff4081", "#ff1744"][Math.floor(Math.random()*3)];
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
